@@ -41,6 +41,33 @@ nav: false
 
 Τρεις λέξεις που χρειάζεστε: **clone** (αντιγράφετε ένα αποθετήριο από το GitHub στον υπολογιστή, μία φορά), **commit** (αποθηκεύετε ένα στιγμιότυπο στον υπολογιστή), **push** (στέλνετε τα commits στο GitHub). Τίποτα δεν φτάνει στο GitHub, ούτε στον διδάσκοντα, αν δεν κάνετε push.
 
+<figure class="guide-figure">
+<svg viewBox="0 0 420 250" role="img" aria-labelledby="gf1-t">
+<title id="gf1-t">Ο υπολογιστής σας και το GitHub: clone μία φορά, pull για να πάρετε αλλαγές, push για να στείλετε τα commits σας</title>
+<defs><marker id="gf1-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gf-head"/></marker><marker id="gf1-ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gf-head-accent"/></marker></defs>
+<rect class="gf-box" x="10" y="10" width="140" height="230" rx="10"/>
+<text class="gf-title gf-c" x="80" y="38">Υπολογιστής</text>
+<text class="gf-muted gf-c" x="80" y="56">local</text>
+<line class="gf-line" x1="80" y1="95" x2="80" y2="185"/>
+<circle class="gf-node" cx="80" cy="95" r="9"/><circle class="gf-node" cx="80" cy="140" r="9"/><circle class="gf-node" cx="80" cy="185" r="9"/>
+<text class="gf-muted gf-c" x="80" y="215">κάθε κύκλος</text>
+<text class="gf-muted gf-c" x="80" y="230">= ένα commit</text>
+<rect class="gf-box" x="270" y="10" width="140" height="230" rx="10"/>
+<text class="gf-title gf-c" x="340" y="38">GitHub</text>
+<text class="gf-muted gf-c" x="340" y="56">remote</text>
+<line class="gf-line" x1="340" y1="95" x2="340" y2="185"/>
+<circle class="gf-node" cx="340" cy="95" r="9"/><circle class="gf-node" cx="340" cy="140" r="9"/><circle class="gf-node" cx="340" cy="185" r="9"/>
+<text class="gf-muted gf-c" x="340" y="215">εδώ βλέπει</text>
+<text class="gf-muted gf-c" x="340" y="230">ο διδάσκων</text>
+<line class="gf-line" x1="262" y1="95" x2="160" y2="95" marker-end="url(#gf1-h)"/>
+<text class="gf-text gf-c" x="210" y="86">clone (μία φορά)</text>
+<line class="gf-line" x1="262" y1="140" x2="160" y2="140" marker-end="url(#gf1-h)"/>
+<text class="gf-text gf-c" x="210" y="131">pull</text>
+<line class="gf-line-accent" x1="158" y1="185" x2="260" y2="185" marker-end="url(#gf1-ha)"/>
+<text class="gf-text gf-accent-text gf-c" x="210" y="176">push</text>
+</svg>
+</figure>
+
 ## Προετοιμασία μία φορά (πριν από το μάθημα) {#setup}
 
 Κάντε τα παρακάτω μία φορά, με αυτή τη σειρά. Σε Mac γράφετε `python3` όπου εδώ λέει `python`· σε Windows δουλεύει και το `py`. Τα μενού του VS Code είναι στα αγγλικά, γι' αυτό τα κουμπιά γράφονται εδώ όπως τα βλέπετε στην οθόνη.
@@ -70,6 +97,26 @@ nav: false
 
 **Κάθε εβδομάδα: οι ασκήσεις**
 
+<figure class="guide-figure">
+<svg viewBox="0 0 420 180" role="img" aria-labelledby="gf2-t">
+<title id="gf2-t">Ο εβδομαδιαίος κύκλος: pull, κώδικας, έλεγχοι, commit, push, έλεγχος στο GitHub, και ξανά από την αρχή</title>
+<defs><marker id="gf2-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gf-head"/></marker></defs>
+<rect class="gf-box" x="40" y="15" width="96" height="50" rx="12"/><text class="gf-text gf-c gf-strong" x="88" y="37">pull</text><text class="gf-muted gf-c" x="88" y="54">Sync</text>
+<rect class="gf-box" x="162" y="15" width="96" height="50" rx="12"/><text class="gf-text gf-c gf-strong" x="210" y="37">κώδικας</text><text class="gf-muted gf-c" x="210" y="54">exercises.py</text>
+<rect class="gf-box" x="284" y="15" width="96" height="50" rx="12"/><text class="gf-text gf-c gf-strong" x="332" y="37">έλεγχοι</text><text class="gf-muted gf-c" x="332" y="54">pytest</text>
+<rect class="gf-box" x="284" y="115" width="96" height="50" rx="12"/><text class="gf-text gf-c gf-strong" x="332" y="137">commit</text><text class="gf-muted gf-c" x="332" y="154">Source Control</text>
+<rect class="gf-box gf-box-accent" x="162" y="115" width="96" height="50" rx="12"/><text class="gf-text gf-c gf-accent-text" x="210" y="137">push</text><text class="gf-muted gf-c" x="210" y="154">Sync Changes</text>
+<rect class="gf-box" x="40" y="115" width="96" height="50" rx="12"/><text class="gf-text gf-c gf-strong" x="88" y="137">έλεγχος</text><text class="gf-muted gf-c" x="88" y="154">στο GitHub</text>
+<line class="gf-line" x1="137" y1="40" x2="160" y2="40" marker-end="url(#gf2-h)"/>
+<line class="gf-line" x1="259" y1="40" x2="282" y2="40" marker-end="url(#gf2-h)"/>
+<line class="gf-line" x1="332" y1="66" x2="332" y2="113" marker-end="url(#gf2-h)"/>
+<line class="gf-line" x1="283" y1="140" x2="260" y2="140" marker-end="url(#gf2-h)"/>
+<line class="gf-line" x1="161" y1="140" x2="138" y2="140" marker-end="url(#gf2-h)"/>
+<line class="gf-line" x1="88" y1="114" x2="88" y2="67" marker-end="url(#gf2-h)"/>
+<text class="gf-muted gf-c" x="210" y="95">την επόμενη εβδομάδα, ξανά από το pull</text>
+</svg>
+</figure>
+
 1. **Πρώτα pull**, για να έρθει η νέα εβδομάδα: το κουμπί **Sync** (τα βελάκια σε κύκλο) κάτω αριστερά, ή **Source Control › … › Pull**. Εμφανίζεται νέος φάκελος, π.χ. `week02/`.
 2. Ανοίξτε το `weekNN/exercises.py` και αντικαταστήστε κάθε `...` με τον κώδικά σας.
 3. **Τρέξτε τους ελέγχους** στο τερματικό, από τη ρίζα του αποθετηρίου: `python -m pytest tests/test_week01.py -v` (αλλάξτε τον αριθμό της εβδομάδας). Οι πράσινες γραμμές `PASSED` είναι έτοιμες· κάθε γραμμή `FAILED` λέει τι δεν πάει καλά.
@@ -84,6 +131,26 @@ nav: false
 ## Το αποθετήριο της ομάδας, βήμα βήμα {#team}
 
 Στο αποθετήριο της ομάδας κανείς δεν κάνει push κατευθείαν στο `main`: κάθε αλλαγή περνάει από pull request που ελέγχει ο/η συνεργάτης σας. Αν προσπαθήσετε push στο `main`, το GitHub το απορρίπτει: αυτό είναι ο κανόνας που δουλεύει, όχι λάθος.
+
+<figure class="guide-figure">
+<svg viewBox="0 0 420 190" role="img" aria-labelledby="gf3-t">
+<title id="gf3-t">Ροή της ομάδας: branch από το main, commits στο branch, pull request και review, και merge πίσω στο main</title>
+<defs><marker id="gf3-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gf-head"/></marker><marker id="gf3-ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gf-head-accent"/></marker></defs>
+<line class="gf-line" x1="20" y1="50" x2="405" y2="50" marker-end="url(#gf3-h)"/>
+<text class="gf-title" x="20" y="32">main</text>
+<path class="gf-line" d="M60,50 C60,115 75,140 115,140 H320"/>
+<path class="gf-line-accent" d="M320,140 C360,140 375,110 375,64" marker-end="url(#gf3-ha)"/>
+<circle class="gf-node" cx="60" cy="50" r="9"/>
+<circle class="gf-node gf-node-accent" cx="375" cy="50" r="9"/>
+<text class="gf-text gf-accent-text gf-c" x="375" y="30">merge</text>
+<text class="gf-muted" x="72" y="105">branch add-maria</text>
+<circle class="gf-node" cx="125" cy="140" r="9"/><circle class="gf-node" cx="165" cy="140" r="9"/>
+<text class="gf-muted gf-c" x="145" y="172">commits</text>
+<rect class="gf-box gf-box-accent" x="195" y="124" width="125" height="32" rx="16"/>
+<text class="gf-text gf-c" x="257" y="145">pull request</text>
+<text class="gf-muted gf-c" x="257" y="172">review › Approve</text>
+</svg>
+</figure>
 
 1. **Κάντε clone μία φορά**, όπως παραπάνω: **Git: Clone › Clone from GitHub ›** `hua-intro-python-2026/team-<όνομα ομάδας>`.
 2. **Ξεκινήστε από ενημερωμένο main**: κάτω αριστερά πρέπει να γράφει `main`· πατήστε **Sync**.

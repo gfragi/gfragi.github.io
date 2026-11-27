@@ -1127,3 +1127,33 @@ nav[data-toggle="toc"] {
     }
   }
 }
+
+// Inline SVG diagrams in long-form guides
+.guide-figure {
+  max-width: 520px;
+  margin: 1rem auto 1.75rem;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: inherit;
+  }
+
+  .gf-box { fill: var(--global-code-bg-color); stroke: var(--global-text-color-light); stroke-width: 1.2; }
+  .gf-box-accent { stroke: var(--global-theme-color); stroke-width: 2; }
+  .gf-line { fill: none; stroke: var(--global-text-color-light); stroke-width: 2; }
+  .gf-line-accent { fill: none; stroke: var(--global-theme-color); stroke-width: 2.5; }
+  .gf-node { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 2; }
+  .gf-node-accent { fill: var(--global-theme-color); stroke: var(--global-theme-color); }
+  .gf-head { fill: var(--global-text-color-light); }
+  .gf-head-accent { fill: var(--global-theme-color); }
+
+  text { fill: var(--global-text-color); }
+  .gf-c { text-anchor: middle; }
+  .gf-title { font-size: 15px; font-weight: 700; }
+  .gf-text { font-size: 13px; }
+  .gf-strong { font-weight: 700; }
+  .gf-muted { font-size: 11.5px; fill: var(--global-text-color-light); }
+  .gf-accent-text { fill: var(--global-theme-color); font-weight: 700; }
+}
