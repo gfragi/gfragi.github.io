@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <!-- Head -->
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">    <!-- Metadata, OpenGraph and Schema.org -->
+    
+
+    <!-- Standard metadata -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Git, GitHub και VS Code βήμα βήμα | George M. Fragiadakis</title>
+    <meta name="author" content="George M. Fragiadakis">
+    <meta name="description" content="Οδηγός για το μάθημα «Εισαγωγή στον Προγραμματισμό με Python», ΠΜΣ Εφαρμοσμένη Πληροφορική, Χαροκόπειο Πανεπιστήμιο">
+    <meta name="keywords" content="human-ai collaboration, HAIC, AI evaluation, benchmarking, trust in AI, green AI, cloud computing, FinOps, techno-economics, Harokopio University">
+
+
+    <!-- Bootstrap & MDB -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha256-DF7Zhf293AJxJNTmh5zhoYYIMs2oXitRfBjY+9L//AY=" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous">
+
+    <!-- Bootstrap Table -->
+    <link defer rel="stylesheet" href="https://unpkg.com/bootstrap-table@1.21.4/dist/bootstrap-table.min.css">
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css" integrity="sha256-mUZM63G8m73Mcidfrv5E+Y61y7a12O5mW4ezU3bxqW4=" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.1/css/academicons.min.css" integrity="sha256-i1+4qU2G2860dGGIOJscdC30s9beBXjFfzjWLjBRsBg=" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons">
+
+    <!-- Code Syntax Highlighting -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jwarby/jekyll-pygments-themes@master/github.css" media="" id="highlight_theme_light">
+
+    
+
+    <!-- Styles -->
+    
+    <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%8E%93&lt;/text&gt;&lt;/svg&gt;">
+    
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="canonical" href="https://gfragi.github.io/teaching/intro-python/git-guide/">
+
+    <!-- Dark Mode -->
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jwarby/jekyll-pygments-themes@master/native.css" media="none" id="highlight_theme_dark">
+
+    <script src="/assets/js/theme.js"></script>
+    <script src="/assets/js/dark_mode.js"></script>
+    
+
+  </head>
+
+  <!-- Body -->
+  <body class="fixed-top-nav ">
+
+    <!-- Header -->
+    <header>
+
+      <!-- Nav Bar -->
+      <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top">
+        <div class="container">
+          <a class="navbar-brand title font-weight-lighter" href="/"><span class="font-weight-bold">George </span>M. Fragiadakis</a>
+          <!-- Navbar Toggle -->
+          <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar top-bar"></span>
+            <span class="icon-bar middle-bar"></span>
+            <span class="icon-bar bottom-bar"></span>
+          </button>
+
+          <div class="collapse navbar-collapse text-right" id="navbarNav">
+            <ul class="navbar-nav ml-auto flex-nowrap">
+
+              <!-- About -->
+              <li class="nav-item ">
+                <a class="nav-link" href="/">about</a>
+              </li>
+              
+              <!-- Blog -->
+              <li class="nav-item ">
+                <a class="nav-link" href="/blog/">blog</a>
+              </li>
+
+              <!-- Other pages -->
+              <li class="nav-item ">
+                <a class="nav-link" href="/publications/">publications</a>
+              </li>
+              <li class="nav-item ">
+                <a class="nav-link" href="/projects/">projects</a>
+              </li>
+              <li class="nav-item ">
+                <a class="nav-link" href="/cv/">cv</a>
+              </li>
+              <li class="nav-item ">
+                <a class="nav-link" href="/teaching/">teaching</a>
+              </li>
+
+              <!-- Toogle theme mode -->
+              <li class="toggle-container">
+                <button id="light-toggle" title="Change theme">
+                  <i class="fas fa-moon"></i>
+                  <i class="fas fa-sun"></i>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Scrolling Progress Bar -->
+      <progress id="progress" value="0">
+        <div class="progress-container">
+          <span class="progress-bar"></span>
+        </div>
+      </progress>
+    </header>
+
+
+    <!-- Content -->
+    <div class="container mt-5">
+      
+        <!-- page.html -->
+        <div class="post">
+
+          <header class="post-header">
+            <h1 class="post-title">Git, GitHub και VS Code βήμα βήμα</h1>
+            <p class="post-description">Οδηγός για το μάθημα «Εισαγωγή στον Προγραμματισμό με Python», ΠΜΣ Εφαρμοσμένη Πληροφορική, Χαροκόπειο Πανεπιστήμιο</p>
+          </header>
+
+          <article>
+            <p>Εισαγωγή στον Προγραμματισμό με Python · ΠΜΣ Εφαρμοσμένη Πληροφορική · Χαροκόπειο Πανεπιστήμιο</p>
+
+<h2 id="η-μεγάλη-εικόνα">Η μεγάλη εικόνα</h2>
+
+<p>Γράφετε κώδικα στον υπολογιστή σας, το Git κρατάει το ιστορικό του, και το GitHub κρατάει ένα αντίγραφο online που βλέπετε εσείς και ο διδάσκων. Το VS Code είναι το πρόγραμμα από όπου τα κάνετε όλα.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Εργαλείο</th>
+      <th>Τι είναι</th>
+      <th>Πού βρίσκεται</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Git</strong></td>
+      <td>Αποθηκεύει «φωτογραφίες» (commits) του φακέλου σας, ώστε να μπορείτε να γυρίσετε πίσω και να δουλεύετε με άλλους</td>
+      <td>Στον υπολογιστή σας</td>
+    </tr>
+    <tr>
+      <td><strong>GitHub</strong></td>
+      <td>Ιστότοπος που κρατάει αντίγραφο του αποθετηρίου σας. Εκεί «ζει» το μάθημα</td>
+      <td>github.com/hua-intro-python-2026</td>
+    </tr>
+    <tr>
+      <td><strong>VS Code</strong></td>
+      <td>Ο editor: γράφετε κώδικα, τρέχετε τα tests και χρησιμοποιείτε το Git από κουμπιά</td>
+      <td>Στον υπολογιστή σας</td>
+    </tr>
+    <tr>
+      <td><strong>Αποθετήριο (repository, repo)</strong></td>
+      <td>Ένας φάκελος project του οποίου το ιστορικό κρατάει το Git</td>
+      <td>Στον υπολογιστή (local) και στο GitHub (remote)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Στο μάθημα έχετε <strong>δύο αποθετήρια</strong>:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>Αποθετήριο ασκήσεων</th>
+      <th>Αποθετήριο ομάδας</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Όνομα</td>
+      <td><code class="language-plaintext highlighter-rouge">ex-&lt;το username σας&gt;</code></td>
+      <td><code class="language-plaintext highlighter-rouge">team-&lt;όνομα ομάδας&gt;</code></td>
+    </tr>
+    <tr>
+      <td>Ποιος το βλέπει</td>
+      <td>Εσείς και ο διδάσκων</td>
+      <td>Όλοι (δημόσιο)</td>
+    </tr>
+    <tr>
+      <td>Τι κάνετε εκεί</td>
+      <td>Τις εβδομαδιαίες ασκήσεις, μόνοι σας</td>
+      <td>Το project, με τον/την συνεργάτη σας</td>
+    </tr>
+    <tr>
+      <td>Πώς δουλεύετε</td>
+      <td>Commit και push κατευθείαν στο <code class="language-plaintext highlighter-rouge">main</code>
+</td>
+      <td>Branch, pull request, review, και μετά merge</td>
+    </tr>
+    <tr>
+      <td>Βαθμολόγηση</td>
+      <td>Αυτόματη, από το τελευταίο σας push πριν τη Δευτέρα 23:59</td>
+      <td>Από τον διδάσκοντα, από τα pull requests που έγιναν merge</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Τρεις λέξεις που χρειάζεστε: <strong>clone</strong> (αντιγράφετε ένα αποθετήριο από το GitHub στον υπολογιστή, μία φορά), <strong>commit</strong> (αποθηκεύετε μια «φωτογραφία» στον υπολογιστή), <strong>push</strong> (στέλνετε τα commits στο GitHub). Τίποτα δεν φτάνει στο GitHub, ούτε στον διδάσκοντα, αν δεν κάνετε push.</p>
+
+<h2 id="προετοιμασία-μία-φορά-πριν-από-το-μάθημα">Προετοιμασία μία φορά (πριν από το μάθημα)</h2>
+
+<p>Κάντε τα παρακάτω μία φορά, με αυτή τη σειρά. Σε Mac γράφετε <code class="language-plaintext highlighter-rouge">python3</code> όπου εδώ λέει <code class="language-plaintext highlighter-rouge">python</code>· σε Windows δουλεύει και το <code class="language-plaintext highlighter-rouge">py</code>. Τα μενού του VS Code είναι στα αγγλικά, γι’ αυτό τα κουμπιά γράφονται εδώ όπως τα βλέπετε στην οθόνη.</p>
+
+<ol>
+  <li>
+<strong>Ελέγξτε τις εγκαταστάσεις.</strong> Ανοίξτε το VS Code και μετά το τερματικό (μενού <strong>Terminal › New Terminal</strong>) και γράψτε:
+    <ul>
+      <li>
+<code class="language-plaintext highlighter-rouge">python --version</code> → πρέπει να γράφει Python 3.14 (από 3.12 και πάνω είναι καλά)</li>
+      <li>
+<code class="language-plaintext highlighter-rouge">git --version</code> → οποιαδήποτε έκδοση</li>
+      <li>Γράφει «not recognized» ή «command not found»; Δείτε την ενότητα <em>Όταν κάτι δεν δουλεύει</em>.</li>
+    </ul>
+  </li>
+  <li>
+<strong>Προσθέστε τα extensions του VS Code.</strong> Εικονίδιο Extensions αριστερά (τέσσερα τετράγωνα) → εγκαταστήστε τα <strong>Python</strong> και <strong>Jupyter</strong> (και τα δύο της Microsoft).</li>
+  <li>
+<strong>Πείτε στο Git ποιοι είστε</strong> (μία φορά ανά υπολογιστή), στο τερματικό:
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">git config --global user.name "Το Όνομά Σας"</code></li>
+      <li><code class="language-plaintext highlighter-rouge">git config --global user.email "το email του λογαριασμού σας στο GitHub"</code></li>
+    </ul>
+  </li>
+  <li>
+<strong>Αποδεχτείτε τις προσκλήσεις.</strong> Ανοίξτε τα email του GitHub (ή πηγαίνετε στο github.com/hua-intro-python-2026) και αποδεχτείτε την πρόσκληση για το <code class="language-plaintext highlighter-rouge">ex-&lt;το username σας&gt;</code>, και αργότερα για το <code class="language-plaintext highlighter-rouge">team-&lt;όνομα ομάδας&gt;</code>. Οι προσκλήσεις λήγουν σε 7 ημέρες· αν έληξε η δική σας, πείτε το στον διδάσκοντα.</li>
+  <li>
+<strong>Εγκαταστήστε το pytest</strong>, το εργαλείο που τρέχει τους ελέγχους: <code class="language-plaintext highlighter-rouge">python -m pip install pytest</code>
+</li>
+</ol>
+
+<p>Την πρώτη φορά που θα κάνετε clone (επόμενη ενότητα), το VS Code θα ζητήσει να συνδεθείτε στο GitHub: πατήστε <strong>Allow</strong>, συνδεθείτε στον browser και γυρίστε στο VS Code.</p>
+
+<h2 id="το-αποθετήριο-ασκήσεων-βήμα-βήμα">Το αποθετήριο ασκήσεων, βήμα βήμα</h2>
+
+<p><strong>Πρώτη φορά: κάντε το clone</strong></p>
+
+<ol>
+  <li>Στο VS Code ανοίξτε το Command Palette: <strong>Ctrl+Shift+P</strong> (Windows) ή <strong>Cmd+Shift+P</strong> (Mac).</li>
+  <li>Γράψτε <strong>Git: Clone</strong>, πατήστε Enter και διαλέξτε <strong>Clone from GitHub</strong>.</li>
+  <li>Συνδεθείτε στο GitHub αν σας ζητηθεί και διαλέξτε το <code class="language-plaintext highlighter-rouge">hua-intro-python-2026/ex-&lt;το username σας&gt;</code>.</li>
+  <li>Διαλέξτε πού θα το κρατήσετε, π.χ. έναν φάκελο <code class="language-plaintext highlighter-rouge">Python course</code> στα Documents. Το VS Code το κατεβάζει.</li>
+  <li>Πατήστε <strong>Open</strong> όταν σας ρωτήσει. Αριστερά, στο Explorer, βλέπετε τα <code class="language-plaintext highlighter-rouge">week01/</code>, <code class="language-plaintext highlighter-rouge">tests/</code> και <code class="language-plaintext highlighter-rouge">README.md</code>. Αυτός ο φάκελος (η «ρίζα» του αποθετηρίου) είναι αυτός στον οποίο δουλεύετε πάντα.</li>
+</ol>
+
+<p><strong>Κάθε εβδομάδα: οι ασκήσεις</strong></p>
+
+<ol>
+  <li>
+<strong>Πρώτα pull</strong>, για να έρθει η νέα εβδομάδα: το κουμπί <strong>Sync</strong> (τα βελάκια σε κύκλο) κάτω αριστερά, ή <strong>Source Control › … › Pull</strong>. Εμφανίζεται νέος φάκελος, π.χ. <code class="language-plaintext highlighter-rouge">week02/</code>.</li>
+  <li>Ανοίξτε το <code class="language-plaintext highlighter-rouge">weekNN/exercises.py</code> και αντικαταστήστε κάθε <code class="language-plaintext highlighter-rouge">...</code> με τον κώδικά σας.</li>
+  <li>
+<strong>Τρέξτε τους ελέγχους</strong> στο τερματικό, από τη ρίζα του αποθετηρίου: <code class="language-plaintext highlighter-rouge">python -m pytest tests/test_week01.py -v</code> (αλλάξτε τον αριθμό της εβδομάδας). Οι πράσινες γραμμές <code class="language-plaintext highlighter-rouge">PASSED</code> είναι έτοιμες· κάθε γραμμή <code class="language-plaintext highlighter-rouge">FAILED</code> λέει τι δεν πάει καλά.
+    <ul>
+      <li>Ή από το πάνελ <strong>Testing</strong> (εικονίδιο φιάλης αριστερά): την πρώτη φορά πατήστε <strong>Configure Python Tests › pytest › tests</strong>, μετά το κουμπί αναπαραγωγής.</li>
+    </ul>
+  </li>
+  <li>
+<strong>Αποθηκεύστε</strong> το αρχείο (Ctrl+S / Cmd+S).</li>
+  <li>
+<strong>Commit</strong>: ανοίξτε το <strong>Source Control</strong> (εικονίδιο με τα κλαδιά αριστερά), γράψτε ένα σύντομο μήνυμα, π.χ. <code class="language-plaintext highlighter-rouge">Exercise 1 and 2</code>, και πατήστε <strong>Commit</strong>. Αν σας ρωτήσει αν θέλετε να κάνει stage όλες τις αλλαγές, πατήστε <strong>Yes</strong>.</li>
+  <li>
+<strong>Push</strong>: πατήστε <strong>Sync Changes</strong>. Τα commits σας είναι πλέον στο GitHub.</li>
+  <li>
+<strong>Ελέγξτε στο GitHub</strong>: ανοίξτε το <code class="language-plaintext highlighter-rouge">github.com/hua-intro-python-2026/ex-&lt;το username σας&gt;</code>. Η αλλαγή σας είναι εκεί, με το μήνυμα του commit.</li>
+</ol>
+
+<p>Κάντε push συχνά, όχι μόνο στο τέλος: βαθμολογείται μόνο το <strong>τελευταίο push πριν τη Δευτέρα 23:59</strong>. Ο βαθμολογητής χρησιμοποιεί το δικό του αντίγραφο των tests, οπότε η αλλαγή των tests δεν αλλάζει τίποτα.</p>
+
+<h2 id="το-αποθετήριο-της-ομάδας-βήμα-βήμα">Το αποθετήριο της ομάδας, βήμα βήμα</h2>
+
+<p>Στο αποθετήριο της ομάδας κανείς δεν κάνει push κατευθείαν στο <code class="language-plaintext highlighter-rouge">main</code>: κάθε αλλαγή περνάει από pull request που ελέγχει ο/η συνεργάτης σας. Αν προσπαθήσετε push στο <code class="language-plaintext highlighter-rouge">main</code>, το GitHub το απορρίπτει: αυτό είναι ο κανόνας που δουλεύει, όχι λάθος.</p>
+
+<ol>
+  <li>
+<strong>Κάντε clone μία φορά</strong>, όπως παραπάνω: <strong>Git: Clone › Clone from GitHub ›</strong> <code class="language-plaintext highlighter-rouge">hua-intro-python-2026/team-&lt;όνομα ομάδας&gt;</code>.</li>
+  <li>
+<strong>Ξεκινήστε από ενημερωμένο main</strong>: κάτω αριστερά πρέπει να γράφει <code class="language-plaintext highlighter-rouge">main</code>· πατήστε <strong>Sync</strong>.</li>
+  <li>
+<strong>Φτιάξτε branch</strong>: πατήστε το <code class="language-plaintext highlighter-rouge">main</code> κάτω αριστερά › <strong>Create new branch</strong> › ένα σύντομο όνομα, π.χ. <code class="language-plaintext highlighter-rouge">add-maria</code> ή <code class="language-plaintext highlighter-rouge">add-late-fee</code>. Κάτω αριστερά φαίνεται πλέον το branch σας.</li>
+  <li>
+<strong>Κάντε την αλλαγή σας</strong>, αποθηκεύστε και τρέξτε τα tests: <code class="language-plaintext highlighter-rouge">python -m pytest -v</code>.</li>
+  <li>
+<strong>Commit</strong> στο Source Control, με μήνυμα που λέει τι άλλαξε.</li>
+  <li>
+<strong>Δημοσιεύστε το branch</strong>: πατήστε <strong>Publish Branch</strong> στο Source Control.</li>
+  <li>
+<strong>Ανοίξτε pull request</strong> στο GitHub: ανοίξτε το αποθετήριο της ομάδας, πατήστε <strong>Compare &amp; pull request</strong>, συμπληρώστε το πρότυπο (τι κάνει, πώς το ελέγξατε, και από την 3η εβδομάδα το AI log) και βάλτε τον/την συνεργάτη σας ως reviewer.</li>
+  <li>
+<strong>Review</strong> (ο/η συνεργάτης): στο pull request, <strong>Files changed</strong> › διαβάστε τις αλλαγές, αφήστε σχόλιο σε μια γραμμή αν κάτι δεν είναι σαφές › <strong>Review changes › Approve</strong>.</li>
+  <li>
+<strong>Merge</strong> (ο/η συγγραφέας, μετά την έγκριση): <strong>Merge pull request › Confirm</strong>, και μετά <strong>Delete branch</strong>.</li>
+  <li>
+<strong>Πίσω στο main</strong>: στο VS Code πατήστε το όνομα του branch › διαλέξτε <code class="language-plaintext highlighter-rouge">main</code> › <strong>Sync</strong>. Η αλλαγή που έγινε merge είναι τώρα και στο δικό σας <code class="language-plaintext highlighter-rouge">main</code>. Η επόμενη αλλαγή ξεκινά από το βήμα 3.</li>
+</ol>
+
+<p>Πρώτη ομαδική εργασία: κάθε μέλος προσθέτει ένα αρχείο <code class="language-plaintext highlighter-rouge">members/&lt;το username σας&gt;.md</code> με το όνομα ή ψευδώνυμό του και μία γραμμή για το τι θέλει από το project, ακολουθώντας τα βήματα 2–10.</p>
+
+<h2 id="cheat-sheet">Cheat sheet</h2>
+
+<p>Τα κουμπιά του VS Code και οι εντολές του τερματικού κάνουν το ίδιο πράγμα. Τις εντολές τις τρέχετε από τη ρίζα του αποθετηρίου.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Θέλω να…</th>
+      <th>Στο VS Code</th>
+      <th>Στο τερματικό</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>αντιγράψω ένα αποθετήριο στον υπολογιστή (μία φορά)</td>
+      <td>Ctrl/Cmd+Shift+P › <strong>Git: Clone</strong> › Clone from GitHub</td>
+      <td><code class="language-plaintext highlighter-rouge">git clone https://github.com/hua-intro-python-2026/&lt;repo&gt;.git</code></td>
+    </tr>
+    <tr>
+      <td>πάρω την τελευταία έκδοση</td>
+      <td>
+<strong>Sync</strong> (κάτω αριστερά) ή Source Control › … › Pull</td>
+      <td><code class="language-plaintext highlighter-rouge">git pull</code></td>
+    </tr>
+    <tr>
+      <td>δω τι άλλαξα</td>
+      <td>Πάνελ Source Control (αρχεία με M, U)</td>
+      <td><code class="language-plaintext highlighter-rouge">git status</code></td>
+    </tr>
+    <tr>
+      <td>τρέξω τους ελέγχους</td>
+      <td>Πάνελ Testing (φιάλη) › play</td>
+      <td><code class="language-plaintext highlighter-rouge">python -m pytest tests/test_week01.py -v</code></td>
+    </tr>
+    <tr>
+      <td>αποθηκεύσω μια «φωτογραφία»</td>
+      <td>Source Control › μήνυμα › <strong>Commit</strong>
+</td>
+      <td>
+<code class="language-plaintext highlighter-rouge">git add .</code> και μετά <code class="language-plaintext highlighter-rouge">git commit -m "μήνυμα"</code>
+</td>
+    </tr>
+    <tr>
+      <td>τη στείλω στο GitHub</td>
+      <td><strong>Sync Changes</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">git push</code></td>
+    </tr>
+    <tr>
+      <td>ξεκινήσω νέο branch (ομάδα)</td>
+      <td>Όνομα branch κάτω αριστερά › Create new branch</td>
+      <td><code class="language-plaintext highlighter-rouge">git switch -c add-maria</code></td>
+    </tr>
+    <tr>
+      <td>στείλω νέο branch στο GitHub</td>
+      <td><strong>Publish Branch</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">git push -u origin add-maria</code></td>
+    </tr>
+    <tr>
+      <td>γυρίσω στο main</td>
+      <td>Όνομα branch κάτω αριστερά › <code class="language-plaintext highlighter-rouge">main</code>
+</td>
+      <td>
+<code class="language-plaintext highlighter-rouge">git switch main</code> και μετά <code class="language-plaintext highlighter-rouge">git pull</code>
+</td>
+    </tr>
+    <tr>
+      <td>δω το ιστορικό</td>
+      <td>Source Control › Graph (ή Timeline στο Explorer)</td>
+      <td><code class="language-plaintext highlighter-rouge">git log --oneline</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Η εβδομαδιαία ρουτίνα σε μία γραμμή: <strong>pull → κώδικας → έλεγχοι → commit → push → έλεγχος στο GitHub.</strong></p>
+
+<h2 id="όταν-κάτι-δεν-δουλεύει">Όταν κάτι δεν δουλεύει</h2>
+
+<p>Διαβάστε πρώτα την τελευταία γραμμή του μηνύματος· συνήθως λέει το πρόβλημα. Αυτά είναι τα πιο συνηθισμένα.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Βλέπετε</th>
+      <th>Τι σημαίνει</th>
+      <th>Τι κάνετε</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+<code class="language-plaintext highlighter-rouge">git</code> ή <code class="language-plaintext highlighter-rouge">python</code>: not recognized / command not found</td>
+      <td>Δεν είναι εγκατεστημένο, ή το τερματικό ήταν ανοιχτό κατά την εγκατάσταση</td>
+      <td>Κλείστε εντελώς το VS Code και ανοίξτε το ξανά. Αν συνεχίζει: εγκατάσταση ξανά· στα Windows τσεκάρετε το <strong>Add python.exe to PATH</strong>. Σε Mac χρησιμοποιήστε <code class="language-plaintext highlighter-rouge">python3</code>.</td>
+    </tr>
+    <tr>
+      <td>Repository not found, ή δεν βλέπετε το αποθετήριό σας στο clone</td>
+      <td>Δεν έχετε αποδεχτεί ακόμα την πρόσκληση</td>
+      <td>Αποδεχτείτε την από το email του GitHub ή το github.com/hua-intro-python-2026. Αν έληξε, ζητήστε νέα από τον διδάσκοντα.</td>
+    </tr>
+    <tr>
+      <td>Please tell me who you are</td>
+      <td>Το Git δεν ξέρει ακόμα το όνομά σας</td>
+      <td>Τρέξτε τις δύο εντολές <code class="language-plaintext highlighter-rouge">git config --global</code> της προετοιμασίας.</td>
+    </tr>
+    <tr>
+      <td>No module named pytest</td>
+      <td>Το pytest δεν είναι εγκατεστημένο για αυτή την Python</td>
+      <td>
+<code class="language-plaintext highlighter-rouge">python -m pip install pytest</code>, και ξανά οι έλεγχοι.</td>
+    </tr>
+    <tr>
+      <td>Δεν βρίσκονται tests, ή ModuleNotFoundError: week01</td>
+      <td>Ανοίξατε λάθος φάκελο</td>
+      <td>
+<strong>File › Open Folder</strong> και διαλέξτε τον ίδιο τον φάκελο του αποθετηρίου (αυτόν που έχει το <code class="language-plaintext highlighter-rouge">tests/</code>), όχι φάκελο μέσα ή έξω από αυτόν.</td>
+    </tr>
+    <tr>
+      <td>Η αλλαγή μου δεν φαίνεται στο GitHub</td>
+      <td>Κάνατε commit αλλά όχι push</td>
+      <td>Πατήστε <strong>Sync Changes</strong> και ανανεώστε τη σελίδα του GitHub.</td>
+    </tr>
+    <tr>
+      <td>Push rejected, protected branch (ομάδα)</td>
+      <td>Προσπαθήσατε push στο <code class="language-plaintext highlighter-rouge">main</code>
+</td>
+      <td>Φτιάξτε branch, κάντε εκεί commit, Publish Branch και ανοίξτε pull request.</td>
+    </tr>
+    <tr>
+      <td>Push rejected, fetch first / updates were rejected</td>
+      <td>Το GitHub έχει commits που δεν έχετε ακόμα</td>
+      <td>Πατήστε <strong>Sync</strong> (pull) και μετά push ξανά.</td>
+    </tr>
+    <tr>
+      <td>This branch has conflicts that must be resolved</td>
+      <td>Εσείς και ο/η συνεργάτης αλλάξατε τις ίδιες γραμμές</td>
+      <td>Θα το εξασκήσουμε την 4η εβδομάδα. Μέχρι τότε, ρωτήστε στο εργαστήριο.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Ακόμα κολλάτε; Σημειώστε το ακριβές μήνυμα (ένα screenshot αρκεί) και τι πατήσατε πριν εμφανιστεί, και φέρτε το στο εργαστήριο ή στείλτε το στον διδάσκοντα. Το να κολλάει κανείς στο Git στην αρχή είναι φυσιολογικό· συμβαίνει σε όλους.</p>
+
+          </article>
+
+        </div>
+
+      
+    </div>
+
+    <!-- Footer -->    
+    <footer class="fixed-bottom">
+      <div class="container mt-0">
+        © Copyright 2026 George M. Fragiadakis. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>.
+Last updated: November 27, 2026.
+      </div>
+    </footer>
+
+    <!-- JavaScripts -->
+    <!-- jQuery -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+
+    <!-- Bootsrap & MDB scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js" integrity="sha256-fgLAgv7fyCGopR/gBNq2iW3ZKIdqIcyshnUULC4vex8=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script>
+
+    <!-- Masonry & imagesLoaded -->
+  <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@4/imagesloaded.pkgd.min.js"></script>
+  <script defer src="/assets/js/masonry.js" type="text/javascript"></script>
+    
+  <!-- Medium Zoom JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.0.8/dist/medium-zoom.min.js" integrity="sha256-7PhEpEWEW0XXQ0k6kQrPKwuoIomz8R8IYyuU1Qew4P8=" crossorigin="anonymous"></script>
+  <script defer src="/assets/js/zoom.js"></script>
+
+  <!-- Bootstrap Table -->
+  <script defer src="https://unpkg.com/bootstrap-table@1.21.4/dist/bootstrap-table.min.js"></script>
+
+  <!-- Load Common JS -->
+  <script src="/assets/js/no_defer.js"></script>
+  <script defer src="/assets/js/common.js"></script>
+  <script defer src="/assets/js/copy_code.js" type="text/javascript"></script>
+
+    
+  <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+  <script async src="https://badge.dimensions.ai/badge.js"></script>
+
+    <!-- MathJax -->
+  <script type="text/javascript">
+    window.MathJax = {
+      tex: {
+        tags: 'ams'
+      }
+    };
+  </script>
+  <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.0/es5/tex-mml-chtml.js"></script>
+f
+    
+    
+
+<!-- Scrolling Progress Bar -->
+<script type="text/javascript">
+  /*
+   * This JavaScript code has been adapted from the article 
+   * https://css-tricks.com/reading-position-indicator/ authored by Pankaj Parashar, 
+   * published on the website https://css-tricks.com on the 7th of May, 2014.
+   * Couple of changes were made to the original code to make it compatible 
+   * with the `al-foio` theme.
+   */
+  const progressBar = $("#progress");
+  /*
+   * We set up the bar after all elements are done loading.
+   * In some cases, if the images in the page are larger than the intended
+   * size they'll have on the page, they'll be resized via CSS to accomodate
+   * the desired size. This mistake, however, breaks the computations as the
+   * scroll size is computed as soon as the elements finish loading.
+   * To account for this, a minimal delay was introduced before computing the
+   * values.
+   */
+  window.onload = function () {
+    setTimeout(progressBarSetup, 50);
+  };
+  /*
+   * We set up the bar according to the browser.
+   * If the browser supports the progress element we use that.
+   * Otherwise, we resize the bar thru CSS styling
+   */
+  function progressBarSetup() {
+    if ("max" in document.createElement("progress")) {
+      initializeProgressElement();
+      $(document).on("scroll", function() {
+        progressBar.attr({ value: getCurrentScrollPosition() });
+      });
+      $(window).on("resize", initializeProgressElement);
+    } else {
+      resizeProgressBar();
+      $(document).on("scroll", resizeProgressBar);
+      $(window).on("resize", resizeProgressBar);
+    }
+  }
+  /*
+   * The vertical scroll position is the same as the number of pixels that
+   * are hidden from view above the scrollable area. Thus, a value > 0 is
+   * how much the user has scrolled from the top
+   */
+  function getCurrentScrollPosition() {
+    return $(window).scrollTop();
+  }
+
+  function initializeProgressElement() {
+    let navbarHeight = $("#navbar").outerHeight(true);
+    $("body").css({ "padding-top": navbarHeight });
+    $("progress-container").css({ "padding-top": navbarHeight });
+    progressBar.css({ top: navbarHeight });
+    progressBar.attr({
+      max: getDistanceToScroll(),
+      value: getCurrentScrollPosition(),
+    });
+  }
+  /*
+   * The offset between the html document height and the browser viewport
+   * height will be greater than zero if vertical scroll is possible.
+   * This is the distance the user can scroll
+   */
+  function getDistanceToScroll() {
+    return $(document).height() - $(window).height();
+  }
+
+  function resizeProgressBar() {
+    progressBar.css({ width: getWidthPercentage() + "%" });
+  }
+  // The scroll ratio equals the percentage to resize the bar
+  function getWidthPercentage() {
+    return (getCurrentScrollPosition() / getDistanceToScroll()) * 100;
+  }
+</script>
+
+  </body>
+</html>
