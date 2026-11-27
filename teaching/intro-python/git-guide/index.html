@@ -134,7 +134,7 @@
 
 <p>Γράφετε κώδικα στον υπολογιστή σας, το Git κρατάει το ιστορικό του, και το GitHub κρατάει ένα αντίγραφο online που βλέπετε εσείς και ο διδάσκων. Το VS Code είναι το πρόγραμμα από όπου τα κάνετε όλα.</p>
 
-<div class="table-responsive">
+<div class="table-responsive guide-table guide-table--tools">
 
   <table class="table table-sm table-bordered">
     <thead>
@@ -172,7 +172,7 @@
 
 <p>Στο μάθημα έχετε <strong>δύο αποθετήρια</strong>:</p>
 
-<div class="table-responsive">
+<div class="table-responsive guide-table guide-table--repos">
 
   <table class="table table-sm table-bordered">
     <thead>
@@ -318,7 +318,7 @@
 
 <p>Τα κουμπιά του VS Code και οι εντολές του τερματικού κάνουν το ίδιο πράγμα. Τις εντολές τις τρέχετε από τη ρίζα του αποθετηρίου.</p>
 
-<div class="table-responsive">
+<div class="table-responsive guide-table guide-table--cheat">
 
   <table class="table table-sm table-bordered">
     <thead>
@@ -397,7 +397,7 @@
 
 <p>Διαβάστε πρώτα την τελευταία γραμμή του μηνύματος· συνήθως λέει το πρόβλημα. Αυτά είναι τα πιο συνηθισμένα.</p>
 
-<div class="table-responsive">
+<div class="table-responsive guide-table guide-table--trouble">
 
   <table class="table table-sm table-bordered">
     <thead>
@@ -463,6 +463,20 @@
 </div>
 
 <p>Ακόμα κολλάτε; Σημειώστε το ακριβές μήνυμα (ένα screenshot αρκεί) και τι πατήσατε πριν εμφανιστεί, και φέρτε το στο εργαστήριο ή στείλτε το στον διδάσκοντα. Το να κολλάει κανείς στο Git στην αρχή είναι φυσιολογικό· συμβαίνει σε όλους.</p>
+
+<script>
+  // Label each cell with its column header so the stacked mobile layout stays readable.
+  window.addEventListener("load", function () {
+    document.querySelectorAll(".guide-table table").forEach(function (table) {
+      var heads = Array.from(table.querySelectorAll("thead th")).map(function (th) { return th.textContent.trim(); });
+      if (!heads.some(Boolean)) return;
+      table.querySelectorAll("tbody tr").forEach(function (tr) {
+        Array.from(tr.children).forEach(function (td, i) { if (heads[i]) td.setAttribute("data-label", heads[i]); });
+      });
+    });
+  });
+</script>
+
 
           </article>
 

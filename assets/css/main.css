@@ -382,7 +382,7 @@ blockquote {
 
 footer.fixed-bottom {
   background-color: var(--global-footer-bg-color);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
 }
 footer.fixed-bottom .container {
   color: var(--global-footer-text-color);
@@ -942,6 +942,93 @@ nav[data-toggle=toc] .nav-link.active:hover {
 }
 .post .post-content blockquote.block-danger h1, .post .post-content blockquote.block-danger h2, .post .post-content blockquote.block-danger h3, .post .post-content blockquote.block-danger h4, .post .post-content blockquote.block-danger h5, .post .post-content blockquote.block-danger h6 {
   color: var(--global-danger-block-title);
+}
+
+.guide-table {
+  margin-bottom: 1.5rem;
+}
+.guide-table table.table {
+  table-layout: fixed;
+  width: 100%;
+  margin-bottom: 0;
+}
+.guide-table td,
+.guide-table th {
+  vertical-align: top;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.guide-table code {
+  font-size: 0.85em;
+}
+.guide-table--tools th:nth-child(1) {
+  width: 22%;
+}
+.guide-table--tools th:nth-child(2) {
+  width: 48%;
+}
+.guide-table--repos th:nth-child(1) {
+  width: 18%;
+}
+.guide-table--cheat th:nth-child(1) {
+  width: 24%;
+}
+.guide-table--cheat th:nth-child(2) {
+  width: 30%;
+}
+.guide-table--trouble th:nth-child(1) {
+  width: 26%;
+}
+.guide-table--trouble th:nth-child(2) {
+  width: 26%;
+}
+@media (max-width: 575.98px) {
+  .guide-table {
+    overflow-x: visible;
+  }
+  .guide-table table.table {
+    table-layout: auto;
+    border: 0;
+  }
+  .guide-table table.table,
+  .guide-table tbody,
+  .guide-table tr,
+  .guide-table td {
+    display: block;
+    width: 100% !important;
+  }
+  .guide-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .guide-table tr {
+    border: 1px solid var(--global-divider-color);
+    border-radius: 0.375rem;
+    margin-bottom: 0.75rem;
+    padding: 0.25rem 0;
+  }
+  .guide-table td {
+    border: 0 !important;
+    padding: 0.3rem 0.75rem !important;
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+  }
+  .guide-table td:first-child {
+    font-weight: bold;
+  }
+  .guide-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.8rem;
+    font-weight: normal;
+    color: var(--global-text-color-light);
+  }
+  .guide-table td:first-child[data-label]::before {
+    display: none;
+  }
 }
 
 /*******************************************************************************
