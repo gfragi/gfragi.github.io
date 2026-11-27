@@ -128,87 +128,95 @@
           </header>
 
           <article>
-            <p>Εισαγωγή στον Προγραμματισμό με Python · ΠΜΣ Εφαρμοσμένη Πληροφορική · Χαροκόπειο Πανεπιστήμιο</p>
+            <p><strong>Περιεχόμενα:</strong> <a href="#big-picture">Η μεγάλη εικόνα</a> · <a href="#setup">Προετοιμασία</a> · <a href="#exercises">Αποθετήριο ασκήσεων</a> · <a href="#team">Αποθετήριο ομάδας</a> · <a href="#cheat-sheet">Cheat sheet</a> · <a href="#troubleshooting">Όταν κάτι δεν δουλεύει</a></p>
 
-<h2 id="η-μεγάλη-εικόνα">Η μεγάλη εικόνα</h2>
+<h2 id="big-picture">Η μεγάλη εικόνα</h2>
 
 <p>Γράφετε κώδικα στον υπολογιστή σας, το Git κρατάει το ιστορικό του, και το GitHub κρατάει ένα αντίγραφο online που βλέπετε εσείς και ο διδάσκων. Το VS Code είναι το πρόγραμμα από όπου τα κάνετε όλα.</p>
 
-<table>
-  <thead>
-    <tr>
-      <th>Εργαλείο</th>
-      <th>Τι είναι</th>
-      <th>Πού βρίσκεται</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>Git</strong></td>
-      <td>Αποθηκεύει «φωτογραφίες» (commits) του φακέλου σας, ώστε να μπορείτε να γυρίσετε πίσω και να δουλεύετε με άλλους</td>
-      <td>Στον υπολογιστή σας</td>
-    </tr>
-    <tr>
-      <td><strong>GitHub</strong></td>
-      <td>Ιστότοπος που κρατάει αντίγραφο του αποθετηρίου σας. Εκεί «ζει» το μάθημα</td>
-      <td>github.com/hua-intro-python-2026</td>
-    </tr>
-    <tr>
-      <td><strong>VS Code</strong></td>
-      <td>Ο editor: γράφετε κώδικα, τρέχετε τα tests και χρησιμοποιείτε το Git από κουμπιά</td>
-      <td>Στον υπολογιστή σας</td>
-    </tr>
-    <tr>
-      <td><strong>Αποθετήριο (repository, repo)</strong></td>
-      <td>Ένας φάκελος project του οποίου το ιστορικό κρατάει το Git</td>
-      <td>Στον υπολογιστή (local) και στο GitHub (remote)</td>
-    </tr>
-  </tbody>
-</table>
+<div class="table-responsive">
+
+  <table class="table table-sm table-bordered">
+    <thead>
+      <tr>
+        <th>Εργαλείο</th>
+        <th>Τι είναι</th>
+        <th>Πού βρίσκεται</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Git</strong></td>
+        <td>Αποθηκεύει στιγμιότυπα (commits) του φακέλου σας, ώστε να μπορείτε να γυρίσετε πίσω και να δουλεύετε με άλλους</td>
+        <td>Στον υπολογιστή σας</td>
+      </tr>
+      <tr>
+        <td><strong>GitHub</strong></td>
+        <td>Ιστότοπος που κρατάει αντίγραφο του αποθετηρίου σας. Εκεί «ζει» το μάθημα</td>
+        <td>github.com/hua-intro-python-2026</td>
+      </tr>
+      <tr>
+        <td><strong>VS Code</strong></td>
+        <td>Ο editor: γράφετε κώδικα, τρέχετε τα tests και χρησιμοποιείτε το Git από κουμπιά</td>
+        <td>Στον υπολογιστή σας</td>
+      </tr>
+      <tr>
+        <td><strong>Αποθετήριο (repository, repo)</strong></td>
+        <td>Ένας φάκελος project του οποίου το ιστορικό κρατάει το Git</td>
+        <td>Στον υπολογιστή (local) και στο GitHub (remote)</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
 
 <p>Στο μάθημα έχετε <strong>δύο αποθετήρια</strong>:</p>
 
-<table>
-  <thead>
-    <tr>
-      <th> </th>
-      <th>Αποθετήριο ασκήσεων</th>
-      <th>Αποθετήριο ομάδας</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Όνομα</td>
-      <td><code class="language-plaintext highlighter-rouge">ex-&lt;το username σας&gt;</code></td>
-      <td><code class="language-plaintext highlighter-rouge">team-&lt;όνομα ομάδας&gt;</code></td>
-    </tr>
-    <tr>
-      <td>Ποιος το βλέπει</td>
-      <td>Εσείς και ο διδάσκων</td>
-      <td>Όλοι (δημόσιο)</td>
-    </tr>
-    <tr>
-      <td>Τι κάνετε εκεί</td>
-      <td>Τις εβδομαδιαίες ασκήσεις, μόνοι σας</td>
-      <td>Το project, με τον/την συνεργάτη σας</td>
-    </tr>
-    <tr>
-      <td>Πώς δουλεύετε</td>
-      <td>Commit και push κατευθείαν στο <code class="language-plaintext highlighter-rouge">main</code>
+<div class="table-responsive">
+
+  <table class="table table-sm table-bordered">
+    <thead>
+      <tr>
+        <th> </th>
+        <th>Αποθετήριο ασκήσεων</th>
+        <th>Αποθετήριο ομάδας</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Όνομα</td>
+        <td><code class="language-plaintext highlighter-rouge">ex-&lt;το username σας&gt;</code></td>
+        <td><code class="language-plaintext highlighter-rouge">team-&lt;όνομα ομάδας&gt;</code></td>
+      </tr>
+      <tr>
+        <td>Ποιος το βλέπει</td>
+        <td>Εσείς και ο διδάσκων</td>
+        <td>Όλοι (δημόσιο)</td>
+      </tr>
+      <tr>
+        <td>Τι κάνετε εκεί</td>
+        <td>Τις εβδομαδιαίες ασκήσεις, μόνοι σας</td>
+        <td>Το project, με τον/την συνεργάτη σας</td>
+      </tr>
+      <tr>
+        <td>Πώς δουλεύετε</td>
+        <td>Commit και push κατευθείαν στο <code class="language-plaintext highlighter-rouge">main</code>
 </td>
-      <td>Branch, pull request, review, και μετά merge</td>
-    </tr>
-    <tr>
-      <td>Βαθμολόγηση</td>
-      <td>Αυτόματη, από το τελευταίο σας push πριν τη Δευτέρα 23:59</td>
-      <td>Από τον διδάσκοντα, από τα pull requests που έγιναν merge</td>
-    </tr>
-  </tbody>
-</table>
+        <td>Branch, pull request, review, και μετά merge</td>
+      </tr>
+      <tr>
+        <td>Βαθμολόγηση</td>
+        <td>Αυτόματη, από το τελευταίο σας push πριν τη Δευτέρα 23:59</td>
+        <td>Από τον διδάσκοντα, από τα pull requests που έγιναν merge</td>
+      </tr>
+    </tbody>
+  </table>
 
-<p>Τρεις λέξεις που χρειάζεστε: <strong>clone</strong> (αντιγράφετε ένα αποθετήριο από το GitHub στον υπολογιστή, μία φορά), <strong>commit</strong> (αποθηκεύετε μια «φωτογραφία» στον υπολογιστή), <strong>push</strong> (στέλνετε τα commits στο GitHub). Τίποτα δεν φτάνει στο GitHub, ούτε στον διδάσκοντα, αν δεν κάνετε push.</p>
+</div>
 
-<h2 id="προετοιμασία-μία-φορά-πριν-από-το-μάθημα">Προετοιμασία μία φορά (πριν από το μάθημα)</h2>
+<p>Τρεις λέξεις που χρειάζεστε: <strong>clone</strong> (αντιγράφετε ένα αποθετήριο από το GitHub στον υπολογιστή, μία φορά), <strong>commit</strong> (αποθηκεύετε ένα στιγμιότυπο στον υπολογιστή), <strong>push</strong> (στέλνετε τα commits στο GitHub). Τίποτα δεν φτάνει στο GitHub, ούτε στον διδάσκοντα, αν δεν κάνετε push.</p>
+
+<h2 id="setup">Προετοιμασία μία φορά (πριν από το μάθημα)</h2>
 
 <p>Κάντε τα παρακάτω μία φορά, με αυτή τη σειρά. Σε Mac γράφετε <code class="language-plaintext highlighter-rouge">python3</code> όπου εδώ λέει <code class="language-plaintext highlighter-rouge">python</code>· σε Windows δουλεύει και το <code class="language-plaintext highlighter-rouge">py</code>. Τα μενού του VS Code είναι στα αγγλικά, γι’ αυτό τα κουμπιά γράφονται εδώ όπως τα βλέπετε στην οθόνη.</p>
 
@@ -241,7 +249,7 @@
 
 <p>Την πρώτη φορά που θα κάνετε clone (επόμενη ενότητα), το VS Code θα ζητήσει να συνδεθείτε στο GitHub: πατήστε <strong>Allow</strong>, συνδεθείτε στον browser και γυρίστε στο VS Code.</p>
 
-<h2 id="το-αποθετήριο-ασκήσεων-βήμα-βήμα">Το αποθετήριο ασκήσεων, βήμα βήμα</h2>
+<h2 id="exercises">Το αποθετήριο ασκήσεων, βήμα βήμα</h2>
 
 <p><strong>Πρώτη φορά: κάντε το clone</strong></p>
 
@@ -275,9 +283,9 @@
 <strong>Ελέγξτε στο GitHub</strong>: ανοίξτε το <code class="language-plaintext highlighter-rouge">github.com/hua-intro-python-2026/ex-&lt;το username σας&gt;</code>. Η αλλαγή σας είναι εκεί, με το μήνυμα του commit.</li>
 </ol>
 
-<p>Κάντε push συχνά, όχι μόνο στο τέλος: βαθμολογείται μόνο το <strong>τελευταίο push πριν τη Δευτέρα 23:59</strong>. Ο βαθμολογητής χρησιμοποιεί το δικό του αντίγραφο των tests, οπότε η αλλαγή των tests δεν αλλάζει τίποτα.</p>
+<p>Κάντε push συχνά, όχι μόνο στο τέλος: βαθμολογείται μόνο το <strong>τελευταίο push πριν τη Δευτέρα 23:59</strong>. Ο διδάσκων βαθμολογεί με το δικό του αντίγραφο των tests, οπότε η αλλαγή των tests δεν αλλάζει τίποτα.</p>
 
-<h2 id="το-αποθετήριο-της-ομάδας-βήμα-βήμα">Το αποθετήριο της ομάδας, βήμα βήμα</h2>
+<h2 id="team">Το αποθετήριο της ομάδας, βήμα βήμα</h2>
 
 <p>Στο αποθετήριο της ομάδας κανείς δεν κάνει push κατευθείαν στο <code class="language-plaintext highlighter-rouge">main</code>: κάθε αλλαγή περνάει από pull request που ελέγχει ο/η συνεργάτης σας. Αν προσπαθήσετε push στο <code class="language-plaintext highlighter-rouge">main</code>, το GitHub το απορρίπτει: αυτό είναι ο κανόνας που δουλεύει, όχι λάθος.</p>
 
@@ -310,141 +318,149 @@
 
 <p>Τα κουμπιά του VS Code και οι εντολές του τερματικού κάνουν το ίδιο πράγμα. Τις εντολές τις τρέχετε από τη ρίζα του αποθετηρίου.</p>
 
-<table>
-  <thead>
-    <tr>
-      <th>Θέλω να…</th>
-      <th>Στο VS Code</th>
-      <th>Στο τερματικό</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>αντιγράψω ένα αποθετήριο στον υπολογιστή (μία φορά)</td>
-      <td>Ctrl/Cmd+Shift+P › <strong>Git: Clone</strong> › Clone from GitHub</td>
-      <td><code class="language-plaintext highlighter-rouge">git clone https://github.com/hua-intro-python-2026/&lt;repo&gt;.git</code></td>
-    </tr>
-    <tr>
-      <td>πάρω την τελευταία έκδοση</td>
-      <td>
+<div class="table-responsive">
+
+  <table class="table table-sm table-bordered">
+    <thead>
+      <tr>
+        <th>Θέλω να…</th>
+        <th>Στο VS Code</th>
+        <th>Στο τερματικό</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>αντιγράψω ένα αποθετήριο στον υπολογιστή (μία φορά)</td>
+        <td>Ctrl/Cmd+Shift+P › <strong>Git: Clone</strong> › Clone from GitHub</td>
+        <td><code class="language-plaintext highlighter-rouge">git clone https://github.com/hua-intro-python-2026/&lt;repo&gt;.git</code></td>
+      </tr>
+      <tr>
+        <td>πάρω την τελευταία έκδοση</td>
+        <td>
 <strong>Sync</strong> (κάτω αριστερά) ή Source Control › … › Pull</td>
-      <td><code class="language-plaintext highlighter-rouge">git pull</code></td>
-    </tr>
-    <tr>
-      <td>δω τι άλλαξα</td>
-      <td>Πάνελ Source Control (αρχεία με M, U)</td>
-      <td><code class="language-plaintext highlighter-rouge">git status</code></td>
-    </tr>
-    <tr>
-      <td>τρέξω τους ελέγχους</td>
-      <td>Πάνελ Testing (φιάλη) › play</td>
-      <td><code class="language-plaintext highlighter-rouge">python -m pytest tests/test_week01.py -v</code></td>
-    </tr>
-    <tr>
-      <td>αποθηκεύσω μια «φωτογραφία»</td>
-      <td>Source Control › μήνυμα › <strong>Commit</strong>
+        <td><code class="language-plaintext highlighter-rouge">git pull</code></td>
+      </tr>
+      <tr>
+        <td>δω τι άλλαξα</td>
+        <td>Πάνελ Source Control (αρχεία με M, U)</td>
+        <td><code class="language-plaintext highlighter-rouge">git status</code></td>
+      </tr>
+      <tr>
+        <td>τρέξω τους ελέγχους</td>
+        <td>Πάνελ Testing (φιάλη) › play</td>
+        <td><code class="language-plaintext highlighter-rouge">python -m pytest tests/test_week01.py -v</code></td>
+      </tr>
+      <tr>
+        <td>αποθηκεύσω ένα στιγμιότυπο</td>
+        <td>Source Control › μήνυμα › <strong>Commit</strong>
 </td>
-      <td>
+        <td>
 <code class="language-plaintext highlighter-rouge">git add .</code> και μετά <code class="language-plaintext highlighter-rouge">git commit -m "μήνυμα"</code>
 </td>
-    </tr>
-    <tr>
-      <td>τη στείλω στο GitHub</td>
-      <td><strong>Sync Changes</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">git push</code></td>
-    </tr>
-    <tr>
-      <td>ξεκινήσω νέο branch (ομάδα)</td>
-      <td>Όνομα branch κάτω αριστερά › Create new branch</td>
-      <td><code class="language-plaintext highlighter-rouge">git switch -c add-maria</code></td>
-    </tr>
-    <tr>
-      <td>στείλω νέο branch στο GitHub</td>
-      <td><strong>Publish Branch</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">git push -u origin add-maria</code></td>
-    </tr>
-    <tr>
-      <td>γυρίσω στο main</td>
-      <td>Όνομα branch κάτω αριστερά › <code class="language-plaintext highlighter-rouge">main</code>
+      </tr>
+      <tr>
+        <td>τη στείλω στο GitHub</td>
+        <td><strong>Sync Changes</strong></td>
+        <td><code class="language-plaintext highlighter-rouge">git push</code></td>
+      </tr>
+      <tr>
+        <td>ξεκινήσω νέο branch (ομάδα)</td>
+        <td>Όνομα branch κάτω αριστερά › Create new branch</td>
+        <td><code class="language-plaintext highlighter-rouge">git switch -c add-maria</code></td>
+      </tr>
+      <tr>
+        <td>στείλω νέο branch στο GitHub</td>
+        <td><strong>Publish Branch</strong></td>
+        <td><code class="language-plaintext highlighter-rouge">git push -u origin add-maria</code></td>
+      </tr>
+      <tr>
+        <td>γυρίσω στο main</td>
+        <td>Όνομα branch κάτω αριστερά › <code class="language-plaintext highlighter-rouge">main</code>
 </td>
-      <td>
+        <td>
 <code class="language-plaintext highlighter-rouge">git switch main</code> και μετά <code class="language-plaintext highlighter-rouge">git pull</code>
 </td>
-    </tr>
-    <tr>
-      <td>δω το ιστορικό</td>
-      <td>Source Control › Graph (ή Timeline στο Explorer)</td>
-      <td><code class="language-plaintext highlighter-rouge">git log --oneline</code></td>
-    </tr>
-  </tbody>
-</table>
+      </tr>
+      <tr>
+        <td>δω το ιστορικό</td>
+        <td>Source Control › Graph (ή Timeline στο Explorer)</td>
+        <td><code class="language-plaintext highlighter-rouge">git log --oneline</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
 
 <p>Η εβδομαδιαία ρουτίνα σε μία γραμμή: <strong>pull → κώδικας → έλεγχοι → commit → push → έλεγχος στο GitHub.</strong></p>
 
-<h2 id="όταν-κάτι-δεν-δουλεύει">Όταν κάτι δεν δουλεύει</h2>
+<h2 id="troubleshooting">Όταν κάτι δεν δουλεύει</h2>
 
 <p>Διαβάστε πρώτα την τελευταία γραμμή του μηνύματος· συνήθως λέει το πρόβλημα. Αυτά είναι τα πιο συνηθισμένα.</p>
 
-<table>
-  <thead>
-    <tr>
-      <th>Βλέπετε</th>
-      <th>Τι σημαίνει</th>
-      <th>Τι κάνετε</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>
+<div class="table-responsive">
+
+  <table class="table table-sm table-bordered">
+    <thead>
+      <tr>
+        <th>Βλέπετε</th>
+        <th>Τι σημαίνει</th>
+        <th>Τι κάνετε</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
 <code class="language-plaintext highlighter-rouge">git</code> ή <code class="language-plaintext highlighter-rouge">python</code>: not recognized / command not found</td>
-      <td>Δεν είναι εγκατεστημένο, ή το τερματικό ήταν ανοιχτό κατά την εγκατάσταση</td>
-      <td>Κλείστε εντελώς το VS Code και ανοίξτε το ξανά. Αν συνεχίζει: εγκατάσταση ξανά· στα Windows τσεκάρετε το <strong>Add python.exe to PATH</strong>. Σε Mac χρησιμοποιήστε <code class="language-plaintext highlighter-rouge">python3</code>.</td>
-    </tr>
-    <tr>
-      <td>Repository not found, ή δεν βλέπετε το αποθετήριό σας στο clone</td>
-      <td>Δεν έχετε αποδεχτεί ακόμα την πρόσκληση</td>
-      <td>Αποδεχτείτε την από το email του GitHub ή το github.com/hua-intro-python-2026. Αν έληξε, ζητήστε νέα από τον διδάσκοντα.</td>
-    </tr>
-    <tr>
-      <td>Please tell me who you are</td>
-      <td>Το Git δεν ξέρει ακόμα το όνομά σας</td>
-      <td>Τρέξτε τις δύο εντολές <code class="language-plaintext highlighter-rouge">git config --global</code> της προετοιμασίας.</td>
-    </tr>
-    <tr>
-      <td>No module named pytest</td>
-      <td>Το pytest δεν είναι εγκατεστημένο για αυτή την Python</td>
-      <td>
+        <td>Δεν είναι εγκατεστημένο, ή το τερματικό ήταν ανοιχτό κατά την εγκατάσταση</td>
+        <td>Κλείστε εντελώς το VS Code και ανοίξτε το ξανά. Αν συνεχίζει: εγκατάσταση ξανά· στα Windows τσεκάρετε το <strong>Add python.exe to PATH</strong>. Σε Mac χρησιμοποιήστε <code class="language-plaintext highlighter-rouge">python3</code>.</td>
+      </tr>
+      <tr>
+        <td>Repository not found, ή δεν βλέπετε το αποθετήριό σας στο clone</td>
+        <td>Δεν έχετε αποδεχτεί ακόμα την πρόσκληση</td>
+        <td>Αποδεχτείτε την από το email του GitHub ή το github.com/hua-intro-python-2026. Αν έληξε, ζητήστε νέα από τον διδάσκοντα.</td>
+      </tr>
+      <tr>
+        <td>Please tell me who you are</td>
+        <td>Το Git δεν ξέρει ακόμα το όνομά σας</td>
+        <td>Τρέξτε τις δύο εντολές <code class="language-plaintext highlighter-rouge">git config --global</code> της προετοιμασίας.</td>
+      </tr>
+      <tr>
+        <td>No module named pytest</td>
+        <td>Το pytest δεν είναι εγκατεστημένο για αυτή την Python</td>
+        <td>
 <code class="language-plaintext highlighter-rouge">python -m pip install pytest</code>, και ξανά οι έλεγχοι.</td>
-    </tr>
-    <tr>
-      <td>Δεν βρίσκονται tests, ή ModuleNotFoundError: week01</td>
-      <td>Ανοίξατε λάθος φάκελο</td>
-      <td>
+      </tr>
+      <tr>
+        <td>Δεν βρίσκονται tests, ή ModuleNotFoundError: week01</td>
+        <td>Ανοίξατε λάθος φάκελο</td>
+        <td>
 <strong>File › Open Folder</strong> και διαλέξτε τον ίδιο τον φάκελο του αποθετηρίου (αυτόν που έχει το <code class="language-plaintext highlighter-rouge">tests/</code>), όχι φάκελο μέσα ή έξω από αυτόν.</td>
-    </tr>
-    <tr>
-      <td>Η αλλαγή μου δεν φαίνεται στο GitHub</td>
-      <td>Κάνατε commit αλλά όχι push</td>
-      <td>Πατήστε <strong>Sync Changes</strong> και ανανεώστε τη σελίδα του GitHub.</td>
-    </tr>
-    <tr>
-      <td>Push rejected, protected branch (ομάδα)</td>
-      <td>Προσπαθήσατε push στο <code class="language-plaintext highlighter-rouge">main</code>
+      </tr>
+      <tr>
+        <td>Η αλλαγή μου δεν φαίνεται στο GitHub</td>
+        <td>Κάνατε commit αλλά όχι push</td>
+        <td>Πατήστε <strong>Sync Changes</strong> και ανανεώστε τη σελίδα του GitHub.</td>
+      </tr>
+      <tr>
+        <td>Push rejected, protected branch (ομάδα)</td>
+        <td>Προσπαθήσατε push στο <code class="language-plaintext highlighter-rouge">main</code>
 </td>
-      <td>Φτιάξτε branch, κάντε εκεί commit, Publish Branch και ανοίξτε pull request.</td>
-    </tr>
-    <tr>
-      <td>Push rejected, fetch first / updates were rejected</td>
-      <td>Το GitHub έχει commits που δεν έχετε ακόμα</td>
-      <td>Πατήστε <strong>Sync</strong> (pull) και μετά push ξανά.</td>
-    </tr>
-    <tr>
-      <td>This branch has conflicts that must be resolved</td>
-      <td>Εσείς και ο/η συνεργάτης αλλάξατε τις ίδιες γραμμές</td>
-      <td>Θα το εξασκήσουμε την 4η εβδομάδα. Μέχρι τότε, ρωτήστε στο εργαστήριο.</td>
-    </tr>
-  </tbody>
-</table>
+        <td>Φτιάξτε branch, κάντε εκεί commit, Publish Branch και ανοίξτε pull request.</td>
+      </tr>
+      <tr>
+        <td>Push rejected, fetch first / updates were rejected</td>
+        <td>Το GitHub έχει commits που δεν έχετε ακόμα</td>
+        <td>Πατήστε <strong>Sync</strong> (pull) και μετά push ξανά.</td>
+      </tr>
+      <tr>
+        <td>This branch has conflicts that must be resolved</td>
+        <td>Εσείς και ο/η συνεργάτης αλλάξατε τις ίδιες γραμμές</td>
+        <td>Θα το εξασκήσουμε την 4η εβδομάδα. Μέχρι τότε, ρωτήστε στο εργαστήριο.</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
 
 <p>Ακόμα κολλάτε; Σημειώστε το ακριβές μήνυμα (ένα screenshot αρκεί) και τι πατήσατε πριν εμφανιστεί, και φέρτε το στο εργαστήριο ή στείλτε το στον διδάσκοντα. Το να κολλάει κανείς στο Git στην αρχή είναι φυσιολογικό· συμβαίνει σε όλους.</p>
 
