@@ -12,7 +12,7 @@ nav: false
 
 Γράφετε κώδικα στον υπολογιστή σας, το Git κρατάει το ιστορικό του, και το GitHub κρατάει ένα αντίγραφο online που βλέπετε εσείς και ο διδάσκων. Το VS Code είναι το πρόγραμμα από όπου τα κάνετε όλα.
 
-<div class="table-responsive" markdown="1">
+<div class="table-responsive guide-table guide-table--tools" markdown="1">
 
 | Εργαλείο | Τι είναι | Πού βρίσκεται |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ nav: false
 
 Στο μάθημα έχετε **δύο αποθετήρια**:
 
-<div class="table-responsive" markdown="1">
+<div class="table-responsive guide-table guide-table--repos" markdown="1">
 
 | | Αποθετήριο ασκήσεων | Αποθετήριο ομάδας |
 | --- | --- | --- |
@@ -102,7 +102,7 @@ nav: false
 
 Τα κουμπιά του VS Code και οι εντολές του τερματικού κάνουν το ίδιο πράγμα. Τις εντολές τις τρέχετε από τη ρίζα του αποθετηρίου.
 
-<div class="table-responsive" markdown="1">
+<div class="table-responsive guide-table guide-table--cheat" markdown="1">
 
 | Θέλω να… | Στο VS Code | Στο τερματικό |
 | --- | --- | --- |
@@ -126,7 +126,7 @@ nav: false
 
 Διαβάστε πρώτα την τελευταία γραμμή του μηνύματος· συνήθως λέει το πρόβλημα. Αυτά είναι τα πιο συνηθισμένα.
 
-<div class="table-responsive" markdown="1">
+<div class="table-responsive guide-table guide-table--trouble" markdown="1">
 
 | Βλέπετε | Τι σημαίνει | Τι κάνετε |
 | --- | --- | --- |
@@ -144,3 +144,16 @@ nav: false
 </div>
 
 Ακόμα κολλάτε; Σημειώστε το ακριβές μήνυμα (ένα screenshot αρκεί) και τι πατήσατε πριν εμφανιστεί, και φέρτε το στο εργαστήριο ή στείλτε το στον διδάσκοντα. Το να κολλάει κανείς στο Git στην αρχή είναι φυσιολογικό· συμβαίνει σε όλους.
+
+<script>
+  // Label each cell with its column header so the stacked mobile layout stays readable.
+  window.addEventListener("load", function () {
+    document.querySelectorAll(".guide-table table").forEach(function (table) {
+      var heads = Array.from(table.querySelectorAll("thead th")).map(function (th) { return th.textContent.trim(); });
+      if (!heads.some(Boolean)) return;
+      table.querySelectorAll("tbody tr").forEach(function (tr) {
+        Array.from(tr.children).forEach(function (td, i) { if (heads[i]) td.setAttribute("data-label", heads[i]); });
+      });
+    });
+  });
+</script>

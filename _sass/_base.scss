@@ -330,7 +330,7 @@ blockquote {
 // Footer
 footer.fixed-bottom {
   background-color: var(--global-footer-bg-color);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
 
   .container {
     color: var(--global-footer-text-color);
@@ -1038,6 +1038,92 @@ nav[data-toggle="toc"] {
 
     h1, h2, h3, h4, h5, h6 {
       color: var(--global-danger-block-title);
+    }
+  }
+}
+
+// Tables in long-form guides (e.g. /teaching/intro-python/git-guide/)
+.guide-table {
+  margin-bottom: 1.5rem;
+
+  table.table {
+    table-layout: fixed;
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  td,
+  th {
+    vertical-align: top;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  code {
+    font-size: 0.85em;
+  }
+
+  &--tools th:nth-child(1) { width: 22%; }
+  &--tools th:nth-child(2) { width: 48%; }
+  &--repos th:nth-child(1) { width: 18%; }
+  &--cheat th:nth-child(1) { width: 24%; }
+  &--cheat th:nth-child(2) { width: 30%; }
+  &--trouble th:nth-child(1) { width: 26%; }
+  &--trouble th:nth-child(2) { width: 26%; }
+
+  // Phones: one card per row, each cell labelled with its column header.
+  @media (max-width: 575.98px) {
+    overflow-x: visible;
+
+    table.table {
+      table-layout: auto;
+      border: 0;
+    }
+
+    table.table,
+    tbody,
+    tr,
+    td {
+      display: block;
+      width: 100% !important;
+    }
+
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+
+    tr {
+      border: 1px solid var(--global-divider-color);
+      border-radius: 0.375rem;
+      margin-bottom: 0.75rem;
+      padding: 0.25rem 0;
+    }
+
+    td {
+      border: 0 !important;
+      padding: 0.3rem 0.75rem !important;
+      font-size: 1rem;
+      overflow-wrap: anywhere;
+    }
+
+    td:first-child {
+      font-weight: bold;
+    }
+
+    td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 0.8rem;
+      font-weight: normal;
+      color: var(--global-text-color-light);
+    }
+
+    td:first-child[data-label]::before {
+      display: none;
     }
   }
 }
